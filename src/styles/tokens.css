@@ -1,0 +1,53 @@
+/* Paleta de Señal, copiada de kit de marca/dist/senal/paletas.json */
+:root {
+  color-scheme: light;
+  --base: #f5f5ed;
+  --panel: #ffffff;
+  --tinta: #151c1b;
+  --suave: #4f5f5b;
+  --accion: #151c1b;
+  --sobre-accion: #ffd549;
+  --acento: #f5593c;
+  --detalle: #006859;
+  --exito: #00584b;
+  --fondo-exito: #d2f5e9;
+  --alerta: #552510;
+  --fondo-alerta: #ffd549;
+  --linea: #cfd3c9;
+  --borde-campo: #6b7a75;
+
+  /* Tintas de la portada. No cambian con el tema. */
+  --senal: #ffd549;
+  --negro: #151c1b;
+  --papel: #fffdf2;
+  --petroleo: #007566;
+
+  --radio: 16px;
+  --radio-ficha: 24px;
+  --aire: clamp(4.5rem, 10vw, 8.5rem);
+
+  --dur-rapida: 160ms; /* pulsar, salir */
+  --dur-media: 220ms; /* aparecer, cambiar de estado */
+  --dur-larga: 300ms; /* moverse por la pantalla */
+  --dur-entrada: 600ms; /* aparecer una sola vez, al cargar o al llegar */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+:root[data-tema='oscuro'] {
+  color-scheme: dark;
+  --base: #101918;
+  --panel: #1f302d;
+  --tinta: #fefff6;
+  --suave: #c2d1ca;
+  --accion: #ffd549;
+  --sobre-accion: #151c1b;
+  --acento: #fc705a;
+  --detalle: #76dfc3;
+  --exito: #80e1c7;
+  --fondo-exito: #153e34;
+  --alerta: #ffd549;
+  --fondo-alerta: #49341d;
+  --linea: #3a4f4a;
+  --borde-campo: #8da39b;
+}

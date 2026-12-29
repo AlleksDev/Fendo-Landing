@@ -1,0 +1,51 @@
+---
+import portada from '@/assets/portada.svg?raw';
+
+/**
+ * Portada original de Señal, recortada a las tres fichas. Cada ficha es una capa propia:
+ * el contenedor lleva la entrada y el svg de adentro responde al puntero, sin estorbarse.
+ */
+const grupos = portada
+  .replace(/^[\s\S]*?<rect[^>]*\/>/, '')
+  .replace(/<\/svg>\s*$/, '')
+  .split(/(?=<g transform="translate\([\d ]+\) rotate)/)
+  .filter(Boolean);
+/** Solo la silueta de cada ficha. No se mueve, así el puntero no la pierde al levantarse. */
+const siluetas = grupos.map((g) => ({ lugar: g.match(/transform="([^"]+)"/)![1], borde: g.match(/<path d="([^"]+)"/)![1] }));
+---
+
+<div class="ilustracion" role="img" aria-label="Tres fichas marcan corte, pendiente y pagado con una barra, un semicírculo y una paloma.">
+  {grupos.map((grupo, i) => (
+    <div class={`capa capa-${i}`}><svg viewBox="10 335 960 915" aria-hidden="true" set:html={grupo} /></div>
+  ))}
+  <svg class="zonas" viewBox="10 335 960 915" aria-hidden="true">
+    {siluetas.map(({ lugar, borde }, i) => <path class={`zona-${i}`} d={borde} transform={lugar} />)}
+  </svg>
+</div>
+
+<style>
+  .ilustracion { display: grid; pointer-events: none; }
+  .capa, .zonas { grid-area: 1 / 1; }
+  svg { width: 100%; height: auto; overflow: visible; }
+  .zonas { fill: transparent; }
+  .zonas path { pointer-events: fill; }
+
+  /* La ficha señalada sale por su propio eje, como de un archivero. Las de enfrente le abren paso. */
+  .capa svg { transition: transform var(--dur-larga) var(--ease-out); }
+  @media (prefers-reduced-motion: no-preference) {
+    .ilustracion:has(.zona-0:is(:hover, :active)) .capa-0 svg { transform: translate(-1.6%, -5.5%); }
+    .ilustracion:has(.zona-1:is(:hover, :active)) .capa-1 svg { transform: translate(-1.1%, -5.6%); }
+    .ilustracion:has(.zona-2:is(:hover, :active)) .capa-2 svg { transform: translate(-0.3%, -3.6%); }
+    .ilustracion:has(.zona-0:is(:hover, :active)) :is(.capa-1, .capa-2) svg,
+    .ilustracion:has(.zona-1:is(:hover, :active)) .capa-2 svg { transform: translate(0.3%, 1.6%); }
+
+    /* Entran opacas desde abajo del borde y se abren en abanico. La primera recorre más. */
+    .capa { transform-origin: 30% 100%; animation: archivar 800ms var(--ease-out) backwards; }
+    .capa-0 { --giro: 9deg; --baja: 82%; animation-delay: 80ms; }
+    .capa-1 { --giro: 6deg; --baja: 62%; animation-delay: 170ms; }
+    .capa-2 { --giro: 3deg; --baja: 40%; animation-delay: 240ms; }
+  }
+  @keyframes archivar {
+    from { transform: translateY(var(--baja)) rotate(var(--giro)); }
+  }
+</style>

@@ -1,0 +1,10 @@
+---
+import logo from '@/assets/logo.svg?raw';
+const trazos = logo.replace(/^<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '').replace(/fill="#151C1B"/i, 'fill="currentColor"');
+---
+
+<svg viewBox="0 0 444.756 100" aria-hidden="true" set:html={trazos} />
+
+<style>
+  svg { height: 1.875rem; width: auto; }
+</style>
