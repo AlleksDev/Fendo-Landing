@@ -1,0 +1,76 @@
+---
+import Billetera from '@/components/demos/Billetera';
+import Calculadora from '@/components/demos/Calculadora';
+import Conciliacion from '@/components/demos/Conciliacion';
+import PagoDelCorte from '@/components/demos/PagoDelCorte';
+import PruebaGratis from '@/components/demos/PruebaGratis';
+import Funcion from '@/components/ui/Funcion.astro';
+import { funciones } from '@/content/textos';
+---
+
+<section id="funciones" class="campo-petroleo seccion">
+  <div class="contenedor">
+    <div class="entrada" data-aparecer>
+      <h2>Prueba lo que hace Fendo</h2>
+      <p>Elige una función y úsala aquí mismo. Los nombres y montos son de ejemplo.</p>
+    </div>
+    <noscript><p class="nota">Para usar la calculadora y los demás ejemplos, activa JavaScript.</p></noscript>
+
+    <div class="pestanas" role="tablist" aria-label="Funciones de Fendo" data-pestanas data-aparecer style="--orden: 1">
+      {Object.entries(funciones).map(([id, { pestana }], i) => (
+        <button type="button" role="tab" id={`pestana-${id}`} aria-controls={id} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}><span>{pestana}</span></button>
+      ))}
+      <span class="barra" data-barra aria-hidden="true"></span>
+    </div>
+    <div class="carpeta" data-carpeta data-aparecer style="--orden: 1">
+      <Funcion id="calculadora" abierta><Calculadora client:visible /></Funcion>
+      <Funcion id="pago"><PagoDelCorte client:visible /></Funcion>
+      <Funcion id="billetera" aLado><Billetera client:visible /></Funcion>
+      <Funcion id="conciliacion" aLado><Conciliacion client:visible /></Funcion>
+      <Funcion id="pruebas"><PruebaGratis client:visible /></Funcion>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { iniciarPestanas } from '@/lib/pestanas';
+  iniciarPestanas();
+</script>
+
+<style>
+  /* Pestañas de archivero: la elegida toma el color de la carpeta y se une a ella. */
+  .pestanas { position: relative; isolation: isolate; display: flex; flex-wrap: wrap; gap: 0.5rem; margin-block: clamp(2rem, 4vw, 3rem) 0.75rem; }
+  .carpeta { position: relative; margin-inline: max(-0.75rem, -3vw); border-radius: var(--radio-ficha); background: var(--base); color: var(--tinta); --foco: var(--tinta); --suave-local: var(--suave); }
+  button {
+    min-height: 2.75rem; padding: 0.5rem 1rem; border: 2px solid var(--papel); border-radius: 12px;
+    background: transparent; color: var(--papel); font-weight: 700; line-height: 1.2;
+    transition: background-color var(--dur-rapida) ease, color var(--dur-rapida) ease;
+  }
+  button[aria-selected='true'] { background: var(--base); border-color: var(--base); color: var(--tinta); }
+  /* Con el script listo, una sola lengüeta se desliza de una pestaña a otra. */
+  button span { position: relative; z-index: 1; }
+  .barra { position: absolute; pointer-events: none; top: 0; left: 0; border-radius: 12px; background: var(--base); visibility: hidden; transition: transform var(--dur-larga) var(--ease-in-out), width var(--dur-larga) var(--ease-in-out); }
+  [data-lista] .barra { visibility: visible; }
+  /* El texto cambia de color cuando la lengüeta ya va llegando. */
+  [data-lista] button[aria-selected='true'] { background: transparent; border-color: transparent; transition: color var(--dur-rapida) ease 110ms; }
+  @media (hover: hover) and (pointer: fine) {
+    button[aria-selected='false']:hover { background: rgb(21 28 27 / 0.28); }
+  }
+  @media (min-width: 58rem) {
+    .pestanas { flex-wrap: nowrap; margin-bottom: 0; }
+    .carpeta { position: relative; margin-inline: 0; border-top-left-radius: 0; border-top-right-radius: 0; }
+    button { flex: 1; min-height: 3.75rem; border: 0; border-radius: var(--radio) var(--radio) 0 0; background: rgb(21 28 27 / 0.28); font-size: 1.125rem; }
+    .barra { border-radius: var(--radio) var(--radio) 0 0; }
+    button[aria-selected='false']:hover { background: rgb(21 28 27 / 0.45); }
+  }
+  @media (forced-colors: active) {
+    button { border: 2px solid ButtonBorder; }
+    [data-pestanas] button[aria-selected='true'] { forced-color-adjust: none; background: Highlight; color: HighlightText; }
+    .carpeta { border: 2px solid CanvasText; }
+    .barra { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { .barra { transition: none; } }
+  /* Sin JavaScript o en papel se leen todas, una tras otra. */
+  @media (scripting: none) { .pestanas { display: none; } .carpeta { margin-top: 2rem; border-radius: var(--radio-ficha); } }
+  @media print { .pestanas { display: none; } }
+</style>

@@ -1,0 +1,43 @@
+---
+import { funciones, type IdFuncion } from '@/content/textos';
+
+interface Props {
+  id: IdFuncion;
+  abierta?: boolean;
+  /** Pone el texto junto a la demostración cuando hay ancho. */
+  aLado?: boolean;
+}
+
+const { id, abierta = false, aLado = false } = Astro.props;
+const { titulo, texto, nota } = funciones[id] as { titulo: string; texto: string; nota?: string };
+---
+
+<div id={id} class:list={['panel', { lado: aLado }]} role="tabpanel" aria-labelledby={`pestana-${id}`} hidden={!abierta}>
+  <div class="texto">
+    <h3>{titulo}</h3>
+    <p>{texto}</p>
+  </div>
+  <div class="demo"><slot /></div>
+  {nota && <p class="nota">{nota}</p>}
+</div>
+
+<style>
+  .panel { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; padding: clamp(min(0.75rem, 3vw), 3vw, 2.5rem); padding-top: clamp(1.5rem, 3vw, 2.5rem); scroll-margin-top: 10.5rem; }
+  .panel[hidden] { display: none; }
+  .texto { display: grid; gap: 0.75rem 3rem; padding-inline: min(0.5rem, 2vw); }
+  h3 { font-size: clamp(min(1.5rem, 8vw), 2.8vw, 2.25rem); font-weight: 820; line-height: 1.05; letter-spacing: -0.025em; }
+  .texto p { max-width: 38rem; color: var(--suave); }
+  .nota { padding-inline: min(0.5rem, 2vw); }
+
+  @media (min-width: 58rem) {
+    .panel { scroll-margin-top: 4.5rem; }
+    .texto { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; padding-inline: 0; }
+    .lado { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(2rem, 5vw, 4.5rem); }
+    .lado .texto { grid-template-columns: minmax(0, 1fr); align-content: start; align-items: start; }
+    .nota { padding-inline: 0; }
+  }
+  /* El panel que se va deja su lugar de inmediato y se desvanece encima. lib/pestanas.ts lo retira. */
+  .panel[data-sale] { position: absolute; inset: 0 0 auto; pointer-events: none; }
+  @media (scripting: none) { .panel[hidden] { display: grid; } }
+  @media print { .panel[hidden] { display: grid; } }
+</style>
