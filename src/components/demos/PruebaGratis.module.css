@@ -1,0 +1,21 @@
+.demo { padding: clamp(1.25rem, 4vw, 3rem); border-radius: var(--radio-ficha); background: var(--papel); color: var(--negro); --foco: var(--negro); }
+.cabecera { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; align-items: start; }
+.estado { display: inline-flex; align-items: center; gap: 0.625rem; font-weight: 740; min-width: min(14rem, 100%); }
+.avisos { display: grid; gap: 0.75rem; margin-block: 2rem; }
+.avisos li {
+  display: grid; align-content: start; gap: 0.5rem; padding: 1.25rem;
+  background: var(--senal); border-radius: 12px;
+  transition: background-color var(--dur-media) ease;
+}
+.avisos li:last-child { background: #f5593c; }
+.avisos span { font-size: 1.5rem; font-weight: 820; letter-spacing: -0.02em; }
+[data-cancelada='true'] .avisos li { background: #e9e9dd; text-decoration: line-through; }
+/* Los avisos crecen conforme se acerca el cobro y se apagan en orden inverso. */
+.avisos li:nth-child(2) { transition-delay: 50ms; }
+.avisos li:nth-child(1) { transition-delay: 100ms; }
+@media (min-width: 48rem) {
+  .avisos { grid-template-columns: repeat(3, 1fr); align-items: end; }
+  .avisos li { min-height: 7.5rem; }
+  .avisos li:nth-child(2) { min-height: 9.5rem; }
+  .avisos li:last-child { min-height: 11.5rem; }
+}

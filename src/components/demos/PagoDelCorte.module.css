@@ -1,0 +1,51 @@
+.demo { display: grid; grid-template-columns: minmax(0, 1fr); border-radius: var(--radio-ficha); overflow: clip; color: var(--negro); --foco: var(--negro); }
+.estado {
+  display: grid; grid-template-columns: clamp(min(3.5rem, 16vw), 12vw, 8rem) minmax(0, 1fr); gap: min(1.5rem, 6vw); align-content: center;
+  padding: clamp(min(1.5rem, 6vw), 4vw, 3rem); background: var(--senal);
+  transition: background-color var(--dur-larga) ease;
+}
+.estado[data-estado='pagado'] { background: #d2f5e9; }
+.estado h4 { width: fit-content; }
+.marcas { display: grid; aspect-ratio: 1; }
+.marcas > * { grid-area: 1 / 1; transition: opacity var(--dur-media) var(--ease-out), transform var(--dur-media) var(--ease-out); }
+[data-estado='pagado'] .pendiente { opacity: 0; transform: scale(0.9); }
+/* La paloma se traza de izquierda a derecha al liquidar, y se retira más rápido. */
+.marcas .pagado { color: #00584b; clip-path: inset(0 100% 0 0); transition: clip-path var(--dur-rapida) var(--ease-out); }
+[data-estado='pagado'] .pagado { clip-path: inset(0); transition: clip-path 420ms var(--ease-in-out) 80ms; }
+.falta { margin-block: 0.25rem 0.75rem; font-size: clamp(min(2rem, 10vw), 4.2vw, 3.25rem); font-weight: 820; line-height: 1.02; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.barra { grid-column: 1 / -1; height: 1rem; border-radius: 8px; overflow: clip; background: rgb(21 28 27 / 0.18); }
+.barra span { display: block; height: 100%; background: #006859; transform-origin: left; transition: transform var(--dur-larga) var(--ease-in-out); }
+
+.registro { padding: clamp(min(1.5rem, 6vw), 4vw, 3rem); background: var(--papel); }
+.registro dl > div, .registro li { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-block: 0.625rem; }
+.registro dl > div { border-bottom: 1px solid #cfd0c4; }
+.registro dd, .registro li { font-weight: 700; font-variant-numeric: tabular-nums; }
+.registro h5 { margin-top: 1.75rem; font-size: 1.0625rem; font-weight: 740; }
+.registro li button, .completo {
+  min-height: 2.75rem; padding: 0.25rem 0; background: none; border: 0;
+  font-weight: 700; color: #006859; text-decoration: underline; text-underline-offset: 0.2em; text-align: left;
+}
+.registro ul { max-height: 13.5rem; overflow-y: auto; overscroll-behavior: contain; }
+.registro li { padding-right: 0.5rem; }
+/* Mismo alto con formulario o con cierre: liquidar no mueve el resto de la página. */
+.registro form, .cierre { margin-top: 1.25rem; min-height: 8.75rem; }
+.cierre p { margin-bottom: 1rem; }
+.registro label { display: block; margin-bottom: 0.5rem; font-weight: 700; }
+.fila { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.fila input { flex: 1 1 8rem; min-width: 0; min-height: 3.25rem; padding: 0.625rem 0.875rem; background: #fff; border: 2px solid #6b7a75; border-radius: 12px; font-size: 1.125rem; font-weight: 680; }
+.fila input[aria-invalid] { border-color: #c23a20; }
+.error { margin-top: 0.5rem; font-size: 0.9375rem; font-weight: 700; }
+.completo { margin-top: 0.5rem; }
+
+@media (min-width: 58rem) { .demo { grid-template-columns: minmax(0, 11fr) minmax(0, 9fr); } }
+@media (forced-colors: active) {
+  .barra { forced-color-adjust: none; background: Canvas; border: 2px solid CanvasText; }
+  .barra span { background: Highlight; }
+  .demo { border: 2px solid CanvasText; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marcas > *, .marcas .pagado, [data-estado='pagado'] .pagado { transition: opacity var(--dur-media) ease; transform: none; }
+  .marcas .pagado { clip-path: none; opacity: 0; }
+  [data-estado='pagado'] .marcas .pagado { opacity: 1; }
+  .barra span { transition: none; }
+}

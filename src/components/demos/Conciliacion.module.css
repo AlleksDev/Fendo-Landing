@@ -1,0 +1,15 @@
+.demo { background: var(--panel); border-radius: var(--radio-ficha); padding: clamp(1.25rem, 3.5vw, 2.5rem); }
+.saldos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(9rem, 40%), 1fr)); gap: 1rem; }
+.saldos dt { font-size: 0.9375rem; color: var(--suave); }
+.saldos dd { font-size: clamp(1.75rem, 4vw, 2.75rem); font-weight: 740; line-height: 1.15; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.lista { margin-block: 1.5rem; border-top: 2px solid var(--tinta); }
+.lista li { display: flex; justify-content: space-between; gap: 1rem; align-items: center; min-height: 3.25rem; border-bottom: 1px solid var(--linea); font-weight: 700; }
+.lista li[data-tipo='ajuste'] { margin-inline: -0.75rem; padding-inline: 0.75rem; border: 0; border-radius: 0 0 12px 12px; background: var(--fondo-exito); color: var(--exito); transition: opacity var(--dur-media) var(--ease-out), transform var(--dur-media) var(--ease-out), visibility var(--dur-media); }
+.lista li[data-visible='false'] { opacity: 0; visibility: hidden; transform: translateY(-0.75rem); transition-duration: var(--dur-rapida); }
+.lista li > :first-child { min-width: 0; overflow-wrap: anywhere; }
+.saldos > div { min-width: 0; overflow-wrap: anywhere; }
+.pie { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; }
+.pie p { flex: 1 1 14rem; }
+@media (prefers-reduced-motion: reduce) {
+  .lista li[data-visible='false'] { transform: none; }
+}

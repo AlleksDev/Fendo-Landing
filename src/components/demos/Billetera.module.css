@@ -1,0 +1,35 @@
+.filtros { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.25rem; }
+.filtros legend { padding: 0; margin-bottom: 0.625rem; font-weight: 700; }
+.filtros label { position: relative; cursor: pointer; }
+.filtros span {
+  display: grid; place-items: center; min-height: 2.75rem; min-width: 3.5rem; padding-inline: 1.125rem;
+  border: 2px solid var(--borde-campo); border-radius: 12px; font-weight: 700;
+  transition: background-color var(--dur-rapida) ease, color var(--dur-rapida) ease, transform var(--dur-rapida) var(--ease-out);
+}
+.filtros label:active span { transform: scale(0.97); }
+.filtros input:checked + span { background: var(--accion); border-color: var(--accion); color: var(--sobre-accion); }
+.filtros input:focus-visible + span { outline: 3px solid var(--tinta); outline-offset: 3px; }
+
+/* Reserva la altura de la lista completa para que el filtro no mueva el resto de la página. */
+.lista { display: grid; gap: 0.75rem; align-content: start; min-height: 27.25rem; }
+.tarjeta { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); min-height: 6.25rem; background: var(--panel); }
+.tarjeta[data-estado='pendiente'] { background: var(--senal); color: var(--negro); }
+.tarjeta[data-estado='pagado'] { background: var(--petroleo); color: var(--papel); }
+.talon { display: grid; place-items: center; }
+.datos { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.25rem 1rem; padding: 1rem 1.75rem 1rem 1.25rem; }
+.datos p { font-size: 0.9375rem; line-height: 1.4; }
+.importe { text-align: right; font-variant-numeric: tabular-nums; }
+.datos .monto { font-size: 1.5rem; font-weight: 740; line-height: 1.2; }
+.datos > div { min-width: 0; }
+.datos h4, .datos p { overflow-wrap: anywhere; }
+@media (forced-colors: active) {
+  .filtros input:checked + span { forced-color-adjust: none; background: Highlight; border-color: Highlight; color: HighlightText; }
+  .tarjeta { mask: none; border: 2px solid CanvasText; }
+}
+@media (max-width: 30rem) {
+  .tarjeta { grid-template-columns: 4rem minmax(0, 1fr); }
+  .datos { padding: 0.875rem 1.5rem 0.875rem 1rem; }
+  .datos > div { flex-basis: 100%; }
+  .importe { text-align: left; }
+  .lista { min-height: 33rem; }
+}
