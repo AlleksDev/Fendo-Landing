@@ -1,0 +1,81 @@
+---
+import Logo from '@/components/ui/Logo.astro';
+import { navegacion } from '@/content/sitio';
+---
+
+<header class="campo-senal">
+  <div class="contenedor barra">
+    <a href="/#inicio" class="logo" aria-label="Fendo, ir al inicio"><Logo /></a>
+    <nav aria-label="Principal" id="menu" class="menu">
+      <ul data-secciones>
+        {navegacion.map(({ texto, href }) => <li><a href={href}>{texto}</a></li>)}
+        <li class="barra-activa" data-barra aria-hidden="true"></li>
+      </ul>
+    </nav>
+    <div class="acciones">
+      <button type="button" class="icono" data-cambiar-tema aria-label="Modo oscuro" aria-pressed="false">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+          <path class="luna" d="M20 14A8.5 8.5 0 0 1 10 4A8.5 8.5 0 1 0 20 14Z" />
+          <path class="sol" d="M12 8A4 4 0 1 0 12 16A4 4 0 1 0 12 8ZM12 1V4M12 20V23M1 12H4M20 12H23M4.2 4.2L6.3 6.3M17.7 17.7L19.8 19.8M4.2 19.8L6.3 17.7M17.7 6.3L19.8 4.2" />
+        </svg>
+      </button>
+      <button type="button" class="icono abrir" data-abrir-menu aria-expanded="false" aria-controls="menu" aria-label="Menú">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+          <path class="lineas" d="M3 7H21M3 17H21" /><path class="cruz" d="M5 5L19 19M19 5L5 19" />
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<script>
+  import { iniciarMenu } from '@/lib/menu';
+  import { iniciarSeccionActiva } from '@/lib/seccionActiva';
+  import { iniciarTema } from '@/lib/tema';
+  iniciarMenu();
+  iniciarTema();
+  iniciarSeccionActiva();
+</script>
+
+<style>
+  header { position: sticky; top: 0; z-index: 10; }
+  .barra { display: flex; align-items: center; justify-content: space-between; gap: min(1rem, 4vw); min-height: 4.5rem; }
+  .logo { color: inherit; display: flex; align-items: center; min-height: 2.75rem; }
+  .menu a { display: flex; align-items: center; min-height: 2.75rem; color: inherit; font-weight: 700; text-decoration: none; }
+  .menu ul { position: relative; }
+  .menu a { padding-inline: 0.875rem; border-radius: 12px; transition: background-color var(--dur-media) ease; }
+  .barra-activa { position: absolute; top: 0; left: 0; pointer-events: none; opacity: 0; transition: opacity var(--dur-media) ease; }
+  .barra-activa[data-visible] { opacity: 1; transition: opacity var(--dur-media) ease, transform var(--dur-larga) var(--ease-in-out), width var(--dur-larga) var(--ease-in-out); }
+  .barra-activa::after { content: ''; position: absolute; inset: auto 0.875rem 0.25rem; height: 3px; border-radius: 2px; background: currentColor; }
+  .acciones { display: flex; gap: 0.25rem; margin-right: max(-0.625rem, -4vw); }
+  .icono { display: grid; place-items: center; width: min(2.75rem, 18vw); height: 2.75rem; border: 0; border-radius: 12px; background: none; transition: transform var(--dur-rapida) var(--ease-out), background-color var(--dur-media) ease; }
+  .icono:active { transform: scale(0.94); }
+  .sol, .cruz, :global([data-tema='oscuro']) .luna, [aria-expanded='true'] .lineas { display: none; }
+  :global([data-tema='oscuro']) .sol, [aria-expanded='true'] .cruz { display: inline; }
+
+  @media (min-width: 58rem) {
+    .abrir { display: none; }
+    .menu ul { display: flex; gap: clamp(0rem, 0.8vw, 0.75rem); }
+  }
+  @media (max-width: 57.99rem) {
+    .menu {
+      position: absolute; inset: 100% 0 auto; max-height: calc(100dvh - 100%); overflow-y: auto; overscroll-behavior: contain; padding: 0.5rem 1.25rem 1.75rem; background: var(--senal);
+      border-bottom: 2px solid var(--negro);
+      visibility: hidden; opacity: 0; transform: translateY(-0.5rem);
+      transition: opacity var(--dur-rapida) var(--ease-out), transform var(--dur-rapida) var(--ease-out), visibility var(--dur-rapida);
+    }
+    .menu[data-abierto] { visibility: visible; opacity: 1; transform: none; transition-duration: var(--dur-media); }
+    .menu a { min-height: 3.25rem; font-size: 1.375rem; }
+    .menu a, .barra-activa { margin-inline: -0.875rem; }
+    .menu a[aria-current] { background: rgb(21 28 27 / 0.1); }
+    .barra-activa { display: none; }
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .menu a:hover, .icono:hover { background: rgb(21 28 27 / 0.1); }
+  }
+  @media (forced-colors: active) { .barra-activa::after { background: Highlight; } }
+  /* En un teléfono acostado, el encabezado fijo taparía demasiado. */
+  @media (max-height: 26rem) { header { position: relative; } }
+  @media (prefers-reduced-motion: reduce) { .menu, .barra-activa[data-visible] { transition-property: opacity, visibility; } .menu { transform: none; } .icono:active { transform: none; } }
+  @media (scripting: none) { .acciones { display: none; } }
+</style>

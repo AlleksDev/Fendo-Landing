@@ -1,0 +1,53 @@
+---
+import '@/styles/global.css';
+import Encabezado from '@/components/layout/Encabezado.astro';
+import Pie from '@/components/layout/Pie.astro';
+import Metadatos from '@/components/layout/Metadatos.astro';
+import { sitio } from '@/content/sitio';
+
+interface Props {
+  titulo?: string;
+  descripcion?: string;
+  indexar?: boolean;
+}
+
+const { titulo = sitio.titulo, descripcion = sitio.descripcion, indexar = true } = Astro.props;
+---
+
+<!doctype html>
+<html lang="es-MX">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <Metadatos {titulo} {descripcion} {indexar} />
+    <meta name="theme-color" content="#FFD549" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/archivo.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <script is:inline>
+      (() => {
+        let tema = null;
+        try { tema = localStorage.getItem('fendo-tema'); } catch {}
+        if (tema !== 'claro' && tema !== 'oscuro') tema = matchMedia('(prefers-color-scheme: dark)').matches ? 'oscuro' : 'claro';
+        document.documentElement.dataset.tema = tema;
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="saltar" href="#contenido">Saltar al contenido</a>
+    <Encabezado />
+    <main id="contenido" tabindex="-1"><slot /></main>
+    <Pie />
+    <script>
+      import { iniciarEntradas } from '@/lib/aparecer';
+      iniciarEntradas();
+    </script>
+  </body>
+</html>
+
+<style>
+  .saltar { position: fixed; z-index: 20; top: 0.75rem; left: 0.75rem; padding: 0.75rem 1.25rem; border-radius: 12px; background: var(--negro); color: var(--senal); font-weight: 700; }
+  .saltar:not(:focus) { transform: translateY(-200%); }
+  main:focus { outline: none; }
+</style>

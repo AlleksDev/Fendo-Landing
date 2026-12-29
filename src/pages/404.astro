@@ -1,0 +1,19 @@
+---
+import Base from '@/layouts/Base.astro';
+---
+
+<Base titulo="Página no encontrada | Fendo" descripcion="Esta dirección no existe en el sitio de Fendo." indexar={false}>
+  <section class="campo-senal seccion">
+    <div class="contenedor">
+      <h1>Esta página no está en su lugar.</h1>
+      <p>La dirección cambió o tiene un error. Desde el inicio puedes llegar a la calculadora y al glosario.</p>
+      <a class="boton boton--fijo" href="/">Ir al inicio</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  section { min-height: calc(100svh - 4.5rem); }
+  h1 { max-width: 13ch; font-size: clamp(min(2.75rem, 12.5vw), 8vw, 6rem); font-weight: 820; line-height: 0.96; letter-spacing: -0.04em; }
+  p { max-width: 34rem; margin-block: 1.5rem 2rem; font-size: 1.25rem; }
+</style>
