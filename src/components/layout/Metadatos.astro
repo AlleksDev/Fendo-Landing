@@ -1,0 +1,44 @@
+---
+import { sitio } from '@/content/sitio';
+
+interface Props {
+  titulo: string;
+  descripcion: string;
+  indexar: boolean;
+}
+
+const { titulo, descripcion, indexar } = Astro.props;
+const base = Astro.site;
+const url = base && new URL(Astro.url.pathname, base).href;
+const imagen = base && new URL(sitio.imagen.ruta, base).href;
+
+const grafo = base && {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'Organization', '@id': `${base.href}#organizacion`, name: sitio.nombre, url: base.href, logo: new URL('/icono-512.png', base).href },
+    { '@type': 'WebSite', '@id': `${base.href}#sitio`, name: sitio.nombre, url: base.href, inLanguage: 'es-MX', publisher: { '@id': `${base.href}#organizacion` } },
+    { '@type': 'WebPage', '@id': `${url}#pagina`, url, name: titulo, description: descripcion, inLanguage: 'es-MX', primaryImageOfPage: imagen, isPartOf: { '@id': `${base.href}#sitio` } },
+  ],
+};
+---
+
+<title>{titulo}</title>
+<meta name="description" content={descripcion} />
+<meta name="robots" content={indexar ? 'index, follow, max-image-preview:large' : 'noindex'} />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={sitio.nombre} />
+<meta property="og:locale" content="es_MX" />
+<meta property="og:title" content={titulo} />
+<meta property="og:description" content={descripcion} />
+{indexar && url && (
+  <>
+    <link rel="canonical" href={url} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={imagen} />
+    <meta property="og:image:width" content={String(sitio.imagen.ancho)} />
+    <meta property="og:image:height" content={String(sitio.imagen.alto)} />
+    <meta property="og:image:alt" content={sitio.imagen.alt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(grafo).replace(/</g, '\\u003c')} />
+  </>
+)}

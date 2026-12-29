@@ -1,0 +1,13 @@
+{
+  "name": "Fendo",
+  "short_name": "Fendo",
+  "lang": "es-MX",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#FFD549",
+  "theme_color": "#FFD549",
+  "icons": [
+    { "src": "/icono-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icono-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
