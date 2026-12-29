@@ -1,0 +1,42 @@
+---
+import { preguntas } from '@/content/textos';
+---
+
+<section id="preguntas" class="seccion">
+  <div class="contenedor">
+    <h2 data-aparecer>Preguntas frecuentes</h2>
+    <div class="lista" data-aparecer style="--orden: 1">
+      {preguntas.map(({ pregunta, respuesta }) => (
+        <details>
+          <summary>
+            <h3>{pregunta}</h3>
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 9L12 16L19 9" /></svg>
+          </summary>
+          <p>{respuesta}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  section { background: var(--panel); }
+  .contenedor { max-width: 54rem; }
+  .lista { margin-top: clamp(2rem, 4vw, 3rem); border-bottom: 2px solid var(--tinta); }
+  details { border-top: 2px solid var(--tinta); }
+  summary { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; min-height: 4.75rem; padding-block: 1rem; cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  svg { flex: none; transition: transform var(--dur-media) var(--ease-out); }
+  details[open] svg { transform: rotate(180deg); }
+  details p { max-width: 42rem; padding-bottom: 1.75rem; color: var(--suave); }
+
+  /* Abre con altura animada donde el navegador lo permite. En los demás, abre al instante. */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (interpolate-size: allow-keywords) {
+      details { interpolate-size: allow-keywords; }
+      details::details-content { block-size: 0; overflow: clip; opacity: 0; transition: block-size var(--dur-rapida) var(--ease-out), opacity var(--dur-rapida) ease, content-visibility var(--dur-rapida) allow-discrete; }
+      details[open]::details-content { block-size: auto; opacity: 1; transition-duration: var(--dur-media); }
+    }
+  }
+  @media (prefers-reduced-motion: reduce) { svg { transition: none; } }
+</style>

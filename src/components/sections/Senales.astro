@@ -1,0 +1,47 @@
+---
+import { Marca } from '@/components/ui/Marca';
+import { senales } from '@/content/textos';
+---
+
+<section id="senales" data-parte-de="que-es" class="seccion">
+  <div class="contenedor">
+    <div class="entrada" data-aparecer>
+      <h2>Tres señales para saber en qué va cada tarjeta</h2>
+      <p>Cada estado tiene una forma y un nombre. Se distinguen aunque no veas el color.</p>
+    </div>
+    <ul>
+      {senales.map((senal, i) => (
+        <li class:list={['ficha', `campo-${senal.tono}`]} style={`--i:${i}`}>
+          <div class="talon"><Marca tipo={senal.marca} tamano="100%" /></div>
+          <div class="perforada cuerpo">
+            <h3>{senal.nombre}</h3>
+            <p>{senal.texto}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  section { overflow-x: clip; padding-top: 0; }
+  ul { display: grid; margin-top: clamp(2.5rem, 5vw, 4rem); }
+  li { --muesca: clamp(12px, 2vw, 22px); display: grid; grid-template-columns: clamp(min(5.5rem, 24vw), 22vw, 17rem) minmax(0, 1fr); min-height: clamp(8.5rem, 14vw, 11.5rem); }
+  /* Cada ficha se recorre una unidad, como pestañas de archivero. */
+  li + li { margin-top: 0.75rem; }
+  @media (min-width: 58rem) { li { margin-inline: calc(var(--i) * 3rem) calc((2 - var(--i)) * 3rem); } }
+  :global([data-tema='oscuro']) .campo-negro { background: var(--papel); color: var(--negro); }
+  .talon { display: grid; place-items: center; }
+  .talon :global(svg) { width: clamp(min(3rem, 14vw), 7vw, 5rem); height: auto; }
+  .cuerpo { display: grid; align-content: center; gap: 0.5rem; padding: 1.5rem clamp(min(1.75rem, 8vw), 5vw, 4rem) 1.5rem clamp(min(1.25rem, 6vw), 4vw, 3.5rem); }
+  h3 { font-size: clamp(1rem, 7.2vw, 3.25rem); font-weight: 820; letter-spacing: -0.03em; line-height: 1; }
+  .cuerpo p { max-width: 30rem; font-size: clamp(1rem, 1.5vw, 1.25rem); }
+
+  /* Las fichas se acomodan con el desplazamiento. Sin soporte, ya están en su lugar. */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      li { animation: acomodar linear both; animation-timeline: view(); animation-range: entry 0% cover 38%; }
+    }
+  }
+  @keyframes acomodar { from { transform: translateX(calc((var(--i) - 1) * 9% + 5%)); } to { transform: none; } }
+</style>

@@ -1,0 +1,22 @@
+<section id="privacidad" class="campo-senal seccion">
+  <div class="contenedor">
+    <h2 data-aparecer>Fendo funciona sin conectar tu banco</h2>
+    <div class="razones" data-aparecer style="--orden: 1">
+      <div>
+        <h3>Tú decides qué anotar</h3>
+        <p>Fendo no se conecta a tu cuenta ni te pide claves bancarias. Trabaja con los datos que escribes.</p>
+      </div>
+      <div>
+        <h3>Avisos discretos</h3>
+        <p>Con el teléfono bloqueado, el recordatorio no muestra el monto ni el nombre del titular.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  h2 { max-width: 14ch; font-size: clamp(min(2.75rem, 12.5vw), 8vw, 6rem); line-height: 0.96; letter-spacing: -0.04em; }
+  .razones { display: grid; gap: 2rem; margin-top: clamp(2.5rem, 5vw, 4.5rem); }
+  p { margin-top: 0.5rem; max-width: 30rem; }
+  @media (min-width: 48rem) { .razones { grid-template-columns: 1fr 1fr; gap: 3rem; } }
+</style>
